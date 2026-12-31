@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="description" content="StudyFlow — Sober, local-first study habit tracker for students." />
+  <title>StudyFlow — Student Habit Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Left Sidebar -->
+    <aside class="sidebar" aria-label="Primary Navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SF</div>
+        <div>
+          <div class="brand-name">StudyFlow</div>
+          <div class="brand-sub">Study Habit Tracker</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktop-nav">
+        <button class="nav-item active" data-tab="today" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Today</span>
+        </button>
+        <button class="nav-item" data-tab="habits" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>Habits</span>
+        </button>
+        <button class="nav-item" data-tab="progress" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Progress</span>
+        </button>
+        <button class="nav-item" data-tab="settings" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sync-pill" id="sync-status" title="Local storage and Java server sync status">
+          <span class="sync-dot"></span>
+          <span id="sync-label">Local Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area (Max width ~900px) -->
+    <main class="main-content">
+      <div class="content-container" id="app-view">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="bottom-nav" id="mobile-nav" aria-label="Mobile Navigation">
+      <button class="bottom-nav-item active" data-tab="today" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Today</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="habits" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Habits</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="progress" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Progress</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="settings" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Create / Edit Habit Modal -->
+  <div class="modal-backdrop hidden" id="habit-modal" role="dialog" aria-modal="true" aria-labelledby="habit-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="habit-modal-title">New Habit</h2>
+        <button class="icon-btn" id="close-habit-modal" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="habit-form" class="modal-body">
+        <input type="hidden" id="habit-id" />
+
+        <div class="field">
+          <label for="habit-name">Habit Name *</label>
+          <input type="text" id="habit-name" required maxlength="80" placeholder="e.g., Solve 2 DSA problems" />
+        </div>
+
+        <div class="field">
+          <label for="habit-description">Description (optional)</label>
+          <input type="text" id="habit-description" maxlength="160" placeholder="e.g., Medium LeetCode problems without looking at solutions" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="habit-type">Target Type</label>
+            <select id="habit-type">
+              <option value="boolean">Yes / No</option>
+              <option value="count">Count (e.g., 2 problems)</option>
+              <option value="duration">Duration (minutes)</option>
+            </select>
+          </div>
+          <div class="field" id="target-value-group">
+            <label for="habit-target-value" id="target-value-label">Target Value</label>
+            <input type="number" id="habit-target-value" min="1" max="1440" value="1" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="habit-frequency">Schedule</label>
+            <select id="habit-frequency">
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly Target</option>
+              <option value="monthly">Monthly Target</option>
+              <option value="yearly">Yearly Target</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="habit-time-of-day">Time of Day</label>
+            <select id="habit-time-of-day">
+              <option value="wholeday">Whole Day</option>
+              <option value="morning">Morning</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="evening">Evening</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="daily-pattern-group">
+          <label>Daily Pattern</label>
+          <div class="pill-toggle-row">
+            <label class="radio-pill">
+              <input type="radio" name="dailyMode" value="all" checked />
+              <span>Every day</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="dailyMode" value="weekdays" />
+              <span>Selected weekdays</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="dailyMode" value="alternate" />
+              <span>Alternate days</span>
+            </label>
+          </div>
+          <div class="weekday-picker hidden" id="weekday-picker">
+            <label class="day-chip"><input type="checkbox" value="1" checked /><span>Mon</span></label>
+            <label class="day-chip"><input type="checkbox" value="2" checked /><span>Tue</span></label>
+            <label class="day-chip"><input type="checkbox" value="3" checked /><span>Wed</span></label>
+            <label class="day-chip"><input type="checkbox" value="4" checked /><span>Thu</span></label>
+            <label class="day-chip"><input type="checkbox" value="5" checked /><span>Fri</span></label>
+            <label class="day-chip"><input type="checkbox" value="6" /><span>Sat</span></label>
+            <label class="day-chip"><input type="checkbox" value="0" /><span>Sun</span></label>
+          </div>
+        </div>
+
+        <div class="field hidden" id="period-target-group">
+          <label for="habit-target-count" id="period-target-label">Completions per week</label>
+          <input type="number" id="habit-target-count" min="1" max="365" value="3" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="habit-start-date">Start Date</label>
+            <input type="date" id="habit-start-date" required />
+          </div>
+          <div class="field">
+            <label for="habit-end-date">End Date (optional)</label>
+            <input type="date" id="habit-end-date" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="habit-reminder">Daily Reminder (optional)</label>
+            <input type="time" id="habit-reminder" />
+          </div>
+          <div class="field checkbox-field">
+            <label class="checkbox-label">
+              <input type="checkbox" id="habit-avoidance" />
+              <span>Habit to avoid (bad habit)</span>
+            </label>
+            <small class="hint">e.g., "No social media before 8 PM"</small>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancel-habit-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Check-In Note / Status Modal -->
+  <div class="modal-backdrop hidden" id="checkin-modal" role="dialog" aria-modal="true" aria-labelledby="checkin-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="checkin-modal-title">Log Check-In</h2>
+        <button class="icon-btn" id="close-checkin-modal" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="checkin-form" class="modal-body">
+        <input type="hidden" id="checkin-habit-id" />
+        <input type="hidden" id="checkin-date" />
+
+        <div class="field">
+          <label for="checkin-status">Status</label>
+          <select id="checkin-status">
+            <option value="completed">Completed</option>
+            <option value="skipped">Skipped (Planned rest — keeps streak safe)</option>
+            <option value="missed">Missed</option>
+          </select>
+        </div>
+
+        <div class="field" id="checkin-value-group">
+          <label for="checkin-value" id="checkin-value-label">Value</label>
+          <input type="number" id="checkin-value" min="0" max="1440" value="1" />
+        </div>
+
+        <div class="field">
+          <label for="checkin-note">Short Note (optional)</label>
+          <input type="text" id="checkin-note" maxlength="160" placeholder="e.g., Finished 2 medium tree problems" />
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="cancel-checkin-modal" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Check-In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title">Confirm Action</h2>
+        <button class="icon-btn" id="close-confirm-modal" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" class="muted-text"></p>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="confirm-cancel-btn" type="button">Cancel</button>
+          <button class="btn btn-danger" id="confirm-ok-btn" type="button">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="schedule.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+  
+</body>
+</html>
